@@ -62,6 +62,7 @@ fun TechcoreApp() {
         // Ruta para la pantalla del carrito de compras
         composable(route ="shoppingCart") {
             ShoppingCartScreen(
+                navController = navController,
                 viewModel = homeViewModel
             )
         }

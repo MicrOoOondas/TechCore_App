@@ -1,5 +1,6 @@
 package com.example.techcore.ui.detail
 
+import android.widget.Toast
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -11,9 +12,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -21,6 +24,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavController
 import com.example.techcore.viewmodel.HomeViewModel
+import kotlinx.coroutines.flow.collectLatest
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -28,6 +32,13 @@ fun ProductDetailScreen(navController: NavController, productId: Int, homeViewMo
     // QUÉ ES: El producto que se va a mostrar.
     // PARA QUÉ SIRVE: Se busca en la lista de productos del ViewModel usando el ID recibido por navegación.
     val product = homeViewModel.products.find { it.id == productId }
+    val context = LocalContext.current
+
+    LaunchedEffect(key1 = true) {
+        homeViewModel.toastMessage.collectLatest { message ->
+            Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
+        }
+    }
 
     Scaffold(
         topBar = { TopAppBar(title = { Text(product?.name ?: "Detalle del Producto") }) }
